@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "minimumReleaseAge": "7 days",
   "extends": [
-    "config:base",
+    "config:recommended",
     ":semanticCommits",
     ":semanticCommitScopeDisabled",
     ":maintainLockFilesWeekly",
@@ -55,7 +55,7 @@
     },
     {
       "matchManagers": ["npm"],
-      "excludePackageNames": ["cesium"],
+      "matchPackageNames": ["!cesium"],
       "groupName": "npm dependencies",
       "groupSlug": "npm",
       "schedule": [
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "matchManagers": ["pip_requirements", "pip_setup", "pipenv", "poetry", "pep621", "uv"],
+      "matchManagers": ["pip_requirements", "pip_setup", "pipenv", "poetry", "pep621"],
       "groupName": "Python dependencies",
       "groupSlug": "python",
       "schedule": [
