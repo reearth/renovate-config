@@ -9,6 +9,12 @@
     ":enableVulnerabilityAlertsWithLabel(security)",
     ":semanticCommitTypeAll(chore)"
   ],
+  "vulnerabilityAlerts": {
+    "groupName": null,
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null,
+    "prCreation": "immediate"
+  },
   "rangeStrategy": "bump",
   "lockFileMaintenance": {
     "enabled": false
