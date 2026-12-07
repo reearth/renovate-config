@@ -1,11 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "minimumReleaseAge": "7 days",
+  "schedule": ["before 3:00 am on monday"],
   "extends": [
     "config:recommended",
     ":semanticCommits",
     ":semanticCommitScopeDisabled",
-    ":maintainLockFilesWeekly",
     ":enableVulnerabilityAlertsWithLabel(security)",
     ":semanticCommitTypeAll(chore)"
   ],
@@ -16,9 +16,6 @@
     "prCreation": "immediate"
   },
   "rangeStrategy": "bump",
-  "lockFileMaintenance": {
-    "enabled": false
-  },
   "separateMajorMinor": false,
   "postUpdateOptions": [
     "gomodTidy",
@@ -36,7 +33,6 @@
       "groupSlug": "pintagtodigest",
       "pinDigests": true,
       "matchUpdateTypes": [ "minor", "patch" ],
-      "schedule": ["before 3:00 am on monday"],
       "semanticCommitType": "ci"
     },
     {
@@ -48,60 +44,39 @@
       "matchManagers": ["npm"],
       "matchPackageNames": ["cesium"],
       "groupName": "cesium",
-      "groupSlug": "cesium",
-      "schedule": [
-        "before 3:00 am on monday"
-      ]
+      "groupSlug": "cesium"
     },
     {
       "matchManagers": ["npm"],
       "matchPackageNames": ["!cesium"],
       "groupName": "npm dependencies",
-      "groupSlug": "npm",
-      "schedule": [
-        "before 3:00 am on monday"
-      ]
+      "groupSlug": "npm"
     },
     {
       "matchManagers": ["gomod"],
       "groupName": "Go dependencies",
-      "groupSlug": "gomod",
-      "schedule": [
-        "before 3:00 am on monday"
-      ]
+      "groupSlug": "gomod"
     },
     {
       "matchManagers": ["dockerfile", "docker-compose"],
       "groupName": "Docker dependencies",
-      "groupSlug": "docker",
-      "schedule": [
-        "before 3:00 am on monday"
-      ]
+      "groupSlug": "docker"
     },
     {
       "matchManagers": ["terraform", "terraform-version"],
       "groupName": "Terraform dependencies",
       "groupSlug": "terraform",
-      "semanticCommitType": "ci",
-      "schedule": [
-        "before 3:00 am on monday"
-      ]
+      "semanticCommitType": "ci"
     },
     {
       "matchManagers": ["cargo"],
       "groupName": "Cargo dependencies",
-      "groupSlug": "cargo",
-      "schedule": [
-        "before 3:00 am on monday"
-      ]
+      "groupSlug": "cargo"
     },
     {
       "matchManagers": ["pip_requirements", "pip_setup", "pipenv", "poetry", "pep621"],
       "groupName": "Python dependencies",
-      "groupSlug": "python",
-      "schedule": [
-        "before 3:00 am on monday"
-      ]
+      "groupSlug": "python"
     }
   ]
 }
