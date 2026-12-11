@@ -36,6 +36,13 @@
       "semanticCommitType": "ci"
     },
     {
+      "description": "The rest of the workflows' updates in the same PR: actions' majors, and the runtimes the workflows set up (node-version, python-version, go-version and the like).",
+      "matchManagers": ["github-actions"],
+      "groupName": "github action update or pin versions",
+      "groupSlug": "pintagtodigest",
+      "semanticCommitType": "ci"
+    },
+    {
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["actions/*"],
       "pinDigests": false
