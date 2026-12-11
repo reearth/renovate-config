@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "minimumReleaseAge": "7 days",
+  "minimumReleaseAge": "3 days",
   "schedule": ["before 3:00 am on monday"],
   "extends": [
     "config:recommended",
@@ -9,8 +9,13 @@
     ":enableVulnerabilityAlertsWithLabel(security)",
     ":semanticCommitTypeAll(chore)"
   ],
+  "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
-    "groupName": null,
+    "groupName": "security fixes",
+    "groupSlug": "security",
+    "automerge": true,
+    "assigneesFromCodeOwners": true,
+    "assignAutomerge": true,
     "schedule": ["at any time"],
     "minimumReleaseAge": null,
     "prCreation": "immediate"
